@@ -130,7 +130,7 @@ export default function App() {
               loading="eager"
               fetchPriority="high"
               decoding="sync"
-              className="gpu-layer absolute inset-0 w-full h-full object-fill object-top select-none pointer-events-none"
+              className="gpu-layer absolute inset-0 w-full h-full object-cover object-top select-none pointer-events-none"
               style={{
                 width: '100%',
                 height: '100%',

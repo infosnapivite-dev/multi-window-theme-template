@@ -103,7 +103,7 @@ export default function GalleryCarousel() {
         alt=""
         loading="eager"
         decoding="sync"
-        className="absolute inset-0 w-full h-full object-fill select-none pointer-events-none z-10"
+        className="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none z-10"
       />
 
       {/* 3. Subtle Ambient Butterflies */}

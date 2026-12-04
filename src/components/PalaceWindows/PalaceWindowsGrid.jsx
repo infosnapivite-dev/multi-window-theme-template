@@ -64,7 +64,7 @@ export default function PalaceWindowsGrid({ onSelectWindow, activeWindowId, isCl
               duration: isRsvpOpen ? 1.75 : 1.35,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className={`group absolute gpu-layer focus:outline-none ${
+            className={`group absolute gpu-layer focus:outline-none flex items-center justify-center ${
               (isAnyZoomed && !isActive) || isRsvpOpen ? 'pointer-events-none' : 'cursor-pointer pointer-events-auto'
             }`}
             style={{
@@ -75,7 +75,9 @@ export default function PalaceWindowsGrid({ onSelectWindow, activeWindowId, isCl
               touchAction: 'manipulation',
             }}
           >
-            {/* Ambient Aura Glow behind the window on hover (only in grid overview) */}
+            {/* Fixed-aspect-ratio Window Frame Box (locks window.png to its original 1251:2383 proportions on all devices) */}
+            <div className="relative w-full aspect-[1251/2383]">
+              {/* Ambient Aura Glow behind the window on hover (only in grid overview) */}
             <div
               className="absolute inset-[-10%] rounded-t-full transition-opacity duration-500 pointer-events-none"
               style={{
@@ -130,7 +132,7 @@ export default function PalaceWindowsGrid({ onSelectWindow, activeWindowId, isCl
                 alt={win.title}
                 loading="eager"
                 decoding="sync"
-                className="w-full h-full object-fill transform transition-transform duration-500 ease-out will-change-transform relative z-10"
+                className="w-full h-full object-cover object-center transform transition-transform duration-500 ease-out will-change-transform relative z-10"
                 style={{
                   transform: isHovered && !isAnyZoomed ? 'scale(1.10)' : 'scale(1.0)',
                 }}
@@ -172,7 +174,7 @@ export default function PalaceWindowsGrid({ onSelectWindow, activeWindowId, isCl
                 duration: isActive ? 0.35 : 0.22,
                 ease: 'easeOut',
               }}
-              className="gpu-layer relative z-10 w-full h-full object-fill pointer-events-none select-none drop-shadow-[0_4px_10px_rgba(0,0,0,0.35)]"
+              className="gpu-layer relative z-10 w-full h-full object-contain pointer-events-none select-none drop-shadow-[0_4px_10px_rgba(0,0,0,0.35)]"
             />
 
             {/* Embedded Ceremony Title (Carved into the wall below the window) */}
@@ -194,6 +196,7 @@ export default function PalaceWindowsGrid({ onSelectWindow, activeWindowId, isCl
               >
                 {win.shortTitle}
               </p>
+            </div>
             </div>
           </motion.button>
         );

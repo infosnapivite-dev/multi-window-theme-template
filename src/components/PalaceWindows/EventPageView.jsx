@@ -52,7 +52,7 @@ export default function EventPageView({
           alt=""
           loading="eager"
           decoding="sync"
-          className="w-full h-full object-fill select-none pointer-events-none"
+          className="w-full h-full object-cover object-center select-none pointer-events-none"
         />
       ) : (
         <GalleryCarousel />
